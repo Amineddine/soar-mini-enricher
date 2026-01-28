@@ -1,0 +1,4 @@
+{"id":"a1","timestamp":"2026-01-28T10:00:00Z","host":"web-01","source":"linux-auth","message":"Failed password for invalid user admin from 10.0.0.9 port 2222 ssh2"}
+{"id":"a2","timestamp":"2026-01-28T10:03:00Z","host":"dc-01","source":"windows-security","message":"EventID 4625: An account failed to log on. User=Administrator LogonType=3 IpAddress=10.0.0.5"}
+{"id":"a3","timestamp":"2026-01-28T10:06:00Z","host":"ws-11","source":"powershell","message":"powershell.exe -NoP -W Hidden -EncodedCommand JABXAG..."}
+{"id":"a4","timestamp":"2026-01-28T10:08:00Z","host":"ws-11","source":"edr","message":"Suspicious string: mimikatz sekurlsa::logonpasswords accessing lsass.exe"}

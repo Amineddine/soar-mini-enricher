@@ -1,0 +1,90 @@
+rules:
+  - id: SR-SSH-FAIL
+    name: SSH Authentication Failures
+    match:
+      any:
+        - field: message
+          contains: "Failed password"
+        - field: message
+          contains: "Invalid user"
+    attack:
+      tactic: Credential Access
+      technique_id: T1110
+      technique: Brute Force
+    base_confidence: 0.78
+    severity:
+      base_score: 55
+      bumps:
+        - when:
+            field: message
+            contains: "invalid user"
+          add: 5
+        - when:
+            field: message
+            regex: 'from\s+\d+\.\d+\.\d+\.\d+'
+          add: 10
+
+  - id: SR-WIN-4625
+    name: Windows Logon Failures (4625)
+    match:
+      any:
+        - field: message
+          contains: "EventID 4625"
+        - field: message
+          contains: "failed to log on"
+    attack:
+      tactic: Credential Access
+      technique_id: T1110
+      technique: Brute Force
+    base_confidence: 0.80
+    severity:
+      base_score: 60
+      bumps:
+        - when:
+            field: message
+            contains: "Administrator"
+          add: 10
+
+  - id: SR-PS-ENC
+    name: PowerShell EncodedCommand
+    match:
+      any:
+        - field: message
+          contains: "-EncodedCommand"
+        - field: message
+          regex: '\s-enc\s'
+    attack:
+      tactic: Defense Evasion
+      technique_id: T1027
+      technique: Obfuscated/Compressed Files and Information
+    base_confidence: 0.85
+    severity:
+      base_score: 75
+      bumps:
+        - when:
+            field: message
+            contains: "powershell"
+          add: 5
+
+  - id: SR-MIMIKATZ
+    name: Mimikatz Indicators
+    match:
+      any:
+        - field: message
+          contains: "mimikatz"
+        - field: message
+          contains: "sekurlsa"
+        - field: message
+          contains: "lsass"
+    attack:
+      tactic: Credential Access
+      technique_id: T1003
+      technique: OS Credential Dumping
+    base_confidence: 0.90
+    severity:
+      base_score: 90
+      bumps:
+        - when:
+            field: message
+            contains: "sekurlsa"
+          add: 5
